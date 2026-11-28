@@ -14,7 +14,7 @@ alpha                = 0.3;                 # Alpha parameter for the GRASP solv
 
 # --- Local Search specific parameters ------------------------------------------------------------------------
 localSearch          = True;                # Enable local search?
-neighborhoodStrategy = FlipAndSwap;        # Supported Neighborhoods: PeriodExchange,Flip,Swap,FlipAndSwap
+neighborhoodStrategy = ResizePeriod;        # Supported Neighborhoods: PeriodExchange,Flip,Swap,FlipAndSwap, ResizePeriod
 policy               = BestImprovement;    # Supported Policies: FirstImprovement / BestImprovement
 
 # --- BRKGA specific parameters -------------------------------------------------------------------------------

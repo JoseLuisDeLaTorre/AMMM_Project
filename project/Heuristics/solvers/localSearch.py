@@ -46,7 +46,7 @@ class LocalSearch(_Solver):
         self.maxExecTime = config.maxExecTime
         super().__init__(config, instance)
 
-        if self.nhStrategy not in ('PeriodExchange', 'Flip', 'Swap','FlipAndSwap'):
+        if self.nhStrategy not in ('PeriodExchange', 'Flip', 'Swap','FlipAndSwap','ResizePeriod'):
             raise AMMMException("Select a valid nh strat: %s" % self.nhStrategy)
         if self.policy not in ("FirstImprovement", "BestImprovement"):
             raise AMMMException("Select a valid policy: %s" % self.policy)
@@ -165,6 +165,65 @@ class LocalSearch(_Solver):
 
         return moves
 
+    def exploreResize(self, solution):
+        nsize = len(solution.statuses)
+        moves = []
+
+        start = 0
+        prev = 0
+        for timeId in range(nsize+1):
+            if timeId != nsize: cur = solution.statuses[timeId]
+            else: cur = 0
+
+            if prev == 0 and cur == 1:
+                start = timeId
+            elif prev == 1 and cur == 0:
+                end = timeId
+                new_periods = self.getFeasibleResizes(solution,start,end)
+                for newStart,newEnd in new_periods:
+                    timeS = []
+                    currS = []
+                    newS = []
+                    for t in range(min(start,newStart),max(end,newEnd)):
+                        if t < start:
+                            timeS.append(t)
+                            currS.append(0)
+                            newS.append(1)
+                        elif t < newStart:
+                            timeS.append(t)
+                            currS.append(1)
+                            newS.append(0)
+                        elif t >= newEnd and t < end:
+                            timeS.append(t)
+                            currS.append(1)
+                            newS.append(0)
+                        elif t >= end and t < newEnd: 
+                            timeS.append(t)
+                            currS.append(0)
+                            newS.append(1)
+                    moves.append(Move(timeS,currS,newS))
+
+            prev = cur
+        
+        return self._explore(solution, moves)
+
+    def getFeasibleResizes(self,solution,start,end):
+        resizes = []
+        sizeP = end-start
+        maxPrevAdd = solution.U-sizeP
+        maxPrevDel = sizeP-solution.L
+        for newStart in range(start-maxPrevAdd, start+maxPrevDel):
+            if newStart < 0: continue
+            newSizeP = end-newStart
+            maxPostDel = newSizeP - solution.L
+            maxPostAdd = solution.U - newSizeP
+            for newEnd in range(end-maxPostDel, end+maxPostAdd):
+                if newEnd >= len(solution.statuses): continue
+                newSizeP2 = newEnd - newStart
+                if newSizeP2 < solution.L: continue
+                if newSizeP2 >= solution.U: continue
+                resizes.append((newStart,newEnd))
+        return resizes
 
     # Exchange: obtain on periods and off periods
     #  for each on period take one off period and exchange them
@@ -197,6 +256,8 @@ class LocalSearch(_Solver):
             return self.exploreReassignment(solution, doFlips=False, doSwaps=True)
         if self.nhStrategy == "FlipAndSwap":
             return self.exploreReassignment(solution, doFlips=True, doSwaps=True)
+        if self.nhStrategy == "ResizePeriod":
+            return self.exploreResize(solution)
         raise AMMMException("Select a valid strategy: %s" % self.nhStrategy)
 
     def solve(self, **kwargs):

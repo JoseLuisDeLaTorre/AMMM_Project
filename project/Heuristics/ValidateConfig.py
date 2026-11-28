@@ -113,7 +113,7 @@ class ValidateConfig(object):
 
             # Validate neighborhoodStrategy
             neighborhoodStrategy = data.neighborhoodStrategy
-            if neighborhoodStrategy not in ['PeriodExchange', 'Flip', 'Swap','FlipAndSwap']:
+            if neighborhoodStrategy not in ['PeriodExchange', 'Flip', 'Swap','FlipAndSwap','ResizePeriod']:
                 raise AMMMException('neighborhoodStrategy(%s) has to be one of [Reassignment, Exchange].' % str(neighborhoodStrategy))
 
             # Validate policy
