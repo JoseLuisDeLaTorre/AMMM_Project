@@ -19,7 +19,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import random, time
 from Heuristics.solver import _Solver
-from Heuristics.solvers.localSearch import LocalSearch
+from AMMM_Project.Heuristics.solvers.localSearch import LocalSearch
 
 
 # Inherits from the parent abstract solver.
@@ -53,12 +53,6 @@ class Solver_Greedy(_Solver):
             candidate = self._selectCandidate(candidateList)
             preselectedCandidates.append(candidate)
 
-            # print(
-            #     f"t={timeId} profit={currentProfit:g}/{solution.T:g}: "
-            #     f"assign [{candidate.startTime}, {candidate.endTime}) "
-            #     f"rate={candidate.rate:.3g}"
-            # )
-
             if not pre_solution.assign(
                 startTime=candidate.startTime,
                 endTime=candidate.endTime,
@@ -66,7 +60,6 @@ class Solver_Greedy(_Solver):
             ):
                 raise RuntimeError("Could not apply the selected assignment")
             timeId = candidate.endTime
-            # print("Jumping to timeId:", timeId, "after assignment")
 
         # Now that we iterate for all the times, sort the list and select candidates until reched the min profit
         preselectedCandidates.sort(key=lambda candidate: candidate.rate)

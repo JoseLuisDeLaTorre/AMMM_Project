@@ -88,19 +88,24 @@ execute {
 
 //>>>>>>>>>>>>>>>>
 	
-	
+	var file = new IloOplOutputFile("./solutions/solution"+N+".sol");
 	var start = 0;
 	
 	
 	for (var i = 1; i <= N; ++i) {
 	    if (S[i] > 0.5) {
 	      if (start == 0) start = i;
-	      if (i == N) writeln(start + " " + i);
+	      if (i == N) {
+	        writeln(start + " " + i);
+	      	file.writeln(start + " " + i);	      
+	      };
 	    } else if (start > 0) {
 	      writeln(start + " " + (i - 1));
+	      file.writeln(start + " " + (i - 1));
 	      start = 0;
 	    }
-  }
+  	}
+ 	file.close();
 }  
 	
 	

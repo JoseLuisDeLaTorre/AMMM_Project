@@ -87,36 +87,3 @@ class ValidateConfig(object):
         T = data.T
         if not isinstance(T, int) or (T < 0):
             raise AMMMException('T(%s) has to be a non-negative integer value.' % str(T))
-        
-
-        """
-        numCPUs = data.numCPUs
-        if not isinstance(numCPUs, int) or (numCPUs <= 0):
-            raise AMMMException('numCPUs(%s) has to be a positive integer value.' % str(numCPUs))
-
-        minCapacityPerCPU = data.minCapacityPerCPU
-        if not isinstance(minCapacityPerCPU, (int, float)) or (minCapacityPerCPU <= 0):
-            raise AMMMException('minCapacityPerCore(%s) has to be a positive float value.' % str(minCapacityPerCPU))
-
-        maxCapacityPerCPU = data.maxCapacityPerCPU
-        if not isinstance(maxCapacityPerCPU, (int, float)) or (maxCapacityPerCPU <= 0):
-            raise AMMMException('maxCapacityPerCore(%s) has to be a positive float value.' % str(maxCapacityPerCPU))
-
-        if maxCapacityPerCPU < minCapacityPerCPU:
-            raise AMMMException('maxCapacityPerCore(%s) has to be >= minCapacityPerCore(%s).' % (str(maxCapacityPerCPU), str(minCapacityPerCPU)))
-
-        numTasks = data.numTasks
-        if not isinstance(numTasks, int) or (numTasks <= 0):
-            raise AMMMException('numTasks(%s) has to be a positive integer value.' % str(numTasks))
-
-        minResourcesPerTask = data.minResourcesPerTask
-        if not isinstance(minResourcesPerTask, (int, float)) or (minResourcesPerTask <= 0):
-            raise AMMMException('minResourcesPerThread(%s) has to be a positive float value.' % str(minResourcesPerTask))
-
-        maxResourcesPerTask = data.maxResourcesPerTask
-        if not isinstance(maxResourcesPerTask, (int, float)) or (maxResourcesPerTask <= 0):
-            raise AMMMException('maxResourcesPerThread(%s) has to be a positive float value.' % str(maxResourcesPerTask))
-
-        if maxResourcesPerTask < minResourcesPerTask:
-            raise AMMMException('maxResourcesPerThread(%s) has to be >= minResourcesPerThread(%s).' % (str(maxResourcesPerTask), str(minResourcesPerTask)))
-        """

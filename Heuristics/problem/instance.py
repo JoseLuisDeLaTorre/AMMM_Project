@@ -18,9 +18,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 """
 
 
-from Heuristics.problem.solution import Solution
+from AMMM_Project.Heuristics.problem.solution import Solution
 
-from Heuristics.problem.TimePeriod import TimePeriod
+from AMMM_Project.Heuristics.problem.TimePeriod import TimePeriod
 
 
 class Instance(object):

@@ -1,6 +1,3 @@
-
-
-
 configPath = "./config.dat"
 
 import sys

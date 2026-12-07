@@ -59,16 +59,8 @@ class Solution(_Solution):
     # Check all the restrictions for the current assignment of time periods
     def isAssignmentFeasible(self):
         # Check profit threshold
-        """  We cannot determinate the real profit yet, just at the end of the solution, maybe we can start all with 1
-        and then check if the profit is enough, but this would complicate the max run - min run check, 
-        so we will just check the profit at the end of the solution.
-        profit = 0.0
-        for i in range(0, len(self.timePeriods)):
-            profit += self.timePeriods[i].getProfit() * self.statuses[i]
-        if profit < self.T:
-            return False 
+        """  We cannot determinate the real profit yet, just at the end of the solution
         """
-        
         # Check run length (max and min) to respect L and U params
         # The idea is iterate over time periods keeping the count of the current consecutive ON,
         # and in each iteration check if the runLength is valid for the min and the max lenghts.
@@ -107,11 +99,6 @@ class Solution(_Solution):
 
         
         feasible = self.isAssignmentFeasible()
-        rate = energy / profit if profit > 0 else float("inf")
-        # print(
-        #     f"chain {initialTimeId}:{finalTimeId} feasible={feasible} "
-        #     f"E={energy:g} P={profit:g} rate={rate:.3g} statuses {self.statuses}"
-        # )
         #revert changes
         self.statuses[initialTimeId:finalTimeId] = statesBackup
         return feasible
