@@ -20,7 +20,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 import random
 import time
 from Heuristics.solver import _Solver
-from AMMM_Project.Heuristics.solvers.localSearch import LocalSearch
+from Heuristics.solvers.localSearch import LocalSearch
 
 
 # Inherits from the parent abstract solver.
@@ -55,11 +55,9 @@ class Solver_GRASP(_Solver):
         timeId = 0
         while timeId < len(timePeriods):
             
-
             candidateList = pre_solution.findFeasibleAssignments(timeId)
 
             if not candidateList:
-                # print(f"t={timeId} profit={currentProfit:g}/{pre_solution.T:g}: no candidate")
                 if not pre_solution.assign(timeId, 0):
                     raise RuntimeError("Could not leave the current period OFF")
                 timeId += 1
@@ -67,11 +65,7 @@ class Solver_GRASP(_Solver):
 
             candidate = self._selectCandidate(candidateList, alpha)
             preselectedCandidates.append(candidate)
-            # print(
-            #     f"t={timeId} profit={currentProfit:g}/{pre_solution.T:g}: "
-            #     f"assign [{candidate.startTime}, {candidate.endTime}) "
-            #     f"rate={candidate.rate:.3g}"
-            # )
+
             if not pre_solution.assign(
                 startTime=candidate.startTime,
                 endTime=candidate.endTime,
@@ -79,7 +73,6 @@ class Solver_GRASP(_Solver):
             ):
                 raise RuntimeError("Could not apply the selected assignment")
             timeId = candidate.endTime
-            # print("Jumping to timeId:", timeId, "after assignment")
 
         # Now that we iterate for all the times, sort the list and select candidates until reched the min profit
         preselectedCandidates.sort(key=lambda candidate: candidate.rate)

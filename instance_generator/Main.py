@@ -11,7 +11,6 @@ def run():
     try:
         print("AMMM Instance Generator")
         print("-----------------------")
-        print("Reading Config file %s..." % configPath)
         
         config = datParser.DATParser.parse(configPath)
         v.ValidateConfig.validate(config)

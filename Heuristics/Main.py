@@ -20,13 +20,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 from argparse import ArgumentParser
 from pathlib import Path
 import sys
-from AMMM_Project.Heuristics.datParser import DATParser
+from Heuristics.datParser import DATParser
 from AMMMGlobals import AMMMException
 from Heuristics.validateInputData import ValidateInputData
-from AMMM_Project.Heuristics.ValidateConfig import ValidateConfig
-from AMMM_Project.Heuristics.solvers.solver_Greedy import Solver_Greedy
-from AMMM_Project.Heuristics.solvers.solver_GRASP import Solver_GRASP
-from AMMM_Project.Heuristics.problem.instance import Instance
+from Heuristics.ValidateConfig import ValidateConfig
+from Heuristics.solvers.solver_Greedy import Solver_Greedy
+from Heuristics.solvers.solver_GRASP import Solver_GRASP
+from Heuristics.problem.instance import Instance
 
 
 class Main:
@@ -48,16 +48,17 @@ class Main:
                 else:
                     raise AMMMException('Solver %s not supported.' % str(self.config.solver)) 
                 solution = solver.solve(solution=initialSolution)
-                print('Final Solution: %s' % str(solution))
+                for startTime, endTime in solution.getOnIntervals():
+                    print(startTime, endTime)
                 solution.saveToFile(self.config.solutionFile)
             else:
-                print('Instance is infeasible.')
+                #print('Instance is infeasible.')
                 solution = instance.createSolution()
                 solution.makeInfeasible()
                 solution.saveToFile(self.config.solutionFile) 
             return 0
         except AMMMException as e:
-            print('Exception:', e)
+            #print('Exception:', e)
             return 1
 
 

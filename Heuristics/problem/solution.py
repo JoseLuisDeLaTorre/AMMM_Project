@@ -142,23 +142,29 @@ class Solution(_Solution):
                             self.statuses[t] = 0
         return feasibleAssignments
 
+    def getOnIntervals(self):
+        intervals = []
+        startTime = None
+        for timeId, status in enumerate(self.statuses):
+            if status == 1 and startTime is None:
+                startTime = timeId
+            elif status == 0 and startTime is not None:
+                intervals.append((startTime + 1, timeId))
+                startTime = None
+
+        if startTime is not None:
+            intervals.append((startTime + 1, len(self.statuses)))
+
+        return intervals
+
     def __str__(self):
         strSolution = 'z = %10.8f;\n' % self.fitness
         if self.fitness == float('inf'): return strSolution
 
         # S: decision variable containing the status of the machine
-        statuses = self.statuses
-        strSolution += 'ON intervals (start end, 1-based):\n'
-        startTime = None
-        for timeId in range(len(statuses)):
-            if statuses[timeId] == 1 and startTime is None:
-                startTime = timeId
-            elif statuses[timeId] == 0 and startTime is not None:
-                strSolution += f'{startTime + 1} {timeId}\n'
-                startTime = None
-
-        if startTime is not None:
-            strSolution += f'{startTime + 1} {len(statuses)}\n'
+        strSolution = ''
+        for startTime, endTime in self.getOnIntervals():
+            strSolution += f'{startTime} {endTime}\n'
 
         return strSolution
 

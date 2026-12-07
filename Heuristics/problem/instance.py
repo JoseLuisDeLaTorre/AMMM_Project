@@ -18,16 +18,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 """
 
 
-from AMMM_Project.Heuristics.problem.solution import Solution
+from Heuristics.problem.solution import Solution
 
-from AMMM_Project.Heuristics.problem.TimePeriod import TimePeriod
+from Heuristics.problem.TimePeriod import TimePeriod
 
 
 class Instance(object):
     def __init__(self, config, inputData):
         self.config = config
         self.inputData = inputData
-        print("----------------_",config, inputData)
         self.L = inputData.L
         self.U = inputData.U
         self.T = inputData.T
@@ -74,9 +73,6 @@ class Instance(object):
 
         # U is more than or equal to L
         cond2 = self.U >= self.L
-
-        print('cond0: %s, cond1: %s, cond2: %s' % (str(cond0), str(cond1), str(cond2)))
-
         return cond0 and cond1 and cond2
 
   

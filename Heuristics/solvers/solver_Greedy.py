@@ -19,7 +19,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import random, time
 from Heuristics.solver import _Solver
-from AMMM_Project.Heuristics.solvers.localSearch import LocalSearch
+from Heuristics.solvers.localSearch import LocalSearch
 
 
 # Inherits from the parent abstract solver.
@@ -44,7 +44,6 @@ class Solver_Greedy(_Solver):
             candidateList = pre_solution.findFeasibleAssignments(timeId)
 
             if not candidateList:
-                # print(f"t={timeId} profit={currentProfit:g}/{solution.T:g}: no candidate")
                 if not pre_solution.assign(timeId, 0):
                     raise RuntimeError("Could not leave the current period OFF")
                 timeId += 1
@@ -96,7 +95,6 @@ class Solver_Greedy(_Solver):
         self.writeLogLine(solution.getFitness(),1)
 
         if self.config.localSearch:
-            print("IS local search")
             localSearch = LocalSearch(self.config, None)
             endTime = self.startTime + getattr(self.config, 'maxExecTime', float('inf'))
             solution = localSearch.solve(solution=solution, startTime=self.startTime, endTime=endTime)
