@@ -1,5 +1,3 @@
-z = 1752.00000000;
-ON intervals (start end, 1-based):
 103 151
 163 212
 361 428
