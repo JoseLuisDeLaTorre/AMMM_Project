@@ -51,6 +51,8 @@ To check the generated solution, run:
 python3 checker.py Heuristics/data/test_500.dat Heuristics/solutions/test_500.sol
 ```
 
+### Test Algorithm comparison
+
 To check every solution from the algorithm comparison, run these commands from `AMMM_Project`:
 
 ```bash
@@ -81,56 +83,67 @@ python3 checker.py Heuristics/data/test_2000.dat Heuristics/solutions/all_algori
 ```
 
 
-OUTPUT
+### Check GRASP tuning solutions
 
-```txt
-Energy consumption is 850
-OK
-Energy consumption is 1752
-OK
-Energy consumption is 2649
-OK
-Energy consumption is 3360
-OK
-Energy consumption is 847
-OK
-Energy consumption is 1646
-OK
-Energy consumption is 2498
-OK
-Energy consumption is 3292
-OK
-Energy consumption is 847
-OK
-Energy consumption is 1638
-OK
-Energy consumption is 2467
-OK
-Energy consumption is 3264
-OK
-Energy consumption is 836
-OK
-Energy consumption is 1641
-OK
-Energy consumption is 2498
-OK
-Energy consumption is 3282
-OK
-Energy consumption is 831
-OK
-Energy consumption is 1628
-OK
-Energy consumption is 2457
-OK
-Energy consumption is 3237
-OK
-Energy consumption is 831
-OK
-Energy consumption is 1616
-OK
-Energy consumption is 2456
-OK
-Energy consumption is 3236
-OK
+Run these commands from `AMMM_Project` to check all solutions in `Heuristics/solutions/grasp_tuning`:
 
+```bash
+python3 checker.py Heuristics/data/test_1000_0.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.0_0_1000.sol
+python3 checker.py Heuristics/data/test_1000_1.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.0_1_1000.sol
+python3 checker.py Heuristics/data/test_1000_2.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.0_2_1000.sol
+python3 checker.py Heuristics/data/test_1000_0.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.1_0_1000.sol
+python3 checker.py Heuristics/data/test_1000_1.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.1_1_1000.sol
+python3 checker.py Heuristics/data/test_1000_2.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.1_2_1000.sol
+python3 checker.py Heuristics/data/test_1000_0.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.2_0_1000.sol
+python3 checker.py Heuristics/data/test_1000_1.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.2_1_1000.sol
+python3 checker.py Heuristics/data/test_1000_2.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.2_2_1000.sol
+python3 checker.py Heuristics/data/test_1000_0.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.3_0_1000.sol
+python3 checker.py Heuristics/data/test_1000_1.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.3_1_1000.sol
+python3 checker.py Heuristics/data/test_1000_2.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.3_2_1000.sol
+python3 checker.py Heuristics/data/test_1000_0.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.4_0_1000.sol
+python3 checker.py Heuristics/data/test_1000_1.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.4_1_1000.sol
+python3 checker.py Heuristics/data/test_1000_2.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.4_2_1000.sol
+python3 checker.py Heuristics/data/test_1000_0.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.5_0_1000.sol
+python3 checker.py Heuristics/data/test_1000_1.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.5_1_1000.sol
+python3 checker.py Heuristics/data/test_1000_2.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.5_2_1000.sol
+python3 checker.py Heuristics/data/test_1000_0.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.6_0_1000.sol
+python3 checker.py Heuristics/data/test_1000_1.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.6_1_1000.sol
+python3 checker.py Heuristics/data/test_1000_2.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.6_2_1000.sol
+python3 checker.py Heuristics/data/test_1000_0.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.7_0_1000.sol
+python3 checker.py Heuristics/data/test_1000_1.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.7_1_1000.sol
+python3 checker.py Heuristics/data/test_1000_2.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.7_2_1000.sol
+python3 checker.py Heuristics/data/test_1000_0.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.8_0_1000.sol
+python3 checker.py Heuristics/data/test_1000_1.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.8_1_1000.sol
+python3 checker.py Heuristics/data/test_1000_2.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.8_2_1000.sol
+python3 checker.py Heuristics/data/test_1000_0.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.9_0_1000.sol
+python3 checker.py Heuristics/data/test_1000_1.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.9_1_1000.sol
+python3 checker.py Heuristics/data/test_1000_2.dat Heuristics/solutions/grasp_tuning/test_GRASP_0.9_2_1000.sol
+python3 checker.py Heuristics/data/test_1000_0.dat Heuristics/solutions/grasp_tuning/test_GRASP_1.0_0_1000.sol
+python3 checker.py Heuristics/data/test_1000_1.dat Heuristics/solutions/grasp_tuning/test_GRASP_1.0_1_1000.sol
+python3 checker.py Heuristics/data/test_1000_2.dat Heuristics/solutions/grasp_tuning/test_GRASP_1.0_2_1000.sol
+```
+
+### Check Local Search solutions
+
+Run these commands from `AMMM_Project` to check the solutions in `Heuristics/solutions/local_search_solutions`:
+
+
+
+```bash
+python3 checker.py Heuristics/data/test_500.dat Heuristics/solutions/local_search_solutions/test_500_LS_F.sol
+python3 checker.py Heuristics/data/test_500.dat Heuristics/solutions/local_search_solutions/test_500_LS_FS.sol
+python3 checker.py Heuristics/data/test_500.dat Heuristics/solutions/local_search_solutions/test_500_LS_PE.sol
+python3 checker.py Heuristics/data/test_500.dat Heuristics/solutions/local_search_solutions/test_500_LS_S.sol
+python3 checker.py Heuristics/data/test_1000.dat Heuristics/solutions/local_search_solutions/test_1000_LS_F.sol
+python3 checker.py Heuristics/data/test_1000.dat Heuristics/solutions/local_search_solutions/test_1000_LS_FS.sol
+python3 checker.py Heuristics/data/test_1000.dat Heuristics/solutions/local_search_solutions/test_1000_LS_PE.sol
+python3 checker.py Heuristics/data/test_1000.dat Heuristics/solutions/local_search_solutions/test_1000_LS_S.sol
+python3 checker.py Heuristics/data/test_1500.dat Heuristics/solutions/local_search_solutions/test_1500_LS_F.sol
+python3 checker.py Heuristics/data/test_1500.dat Heuristics/solutions/local_search_solutions/test_1500_LS_FS.sol
+python3 checker.py Heuristics/data/test_1500.dat Heuristics/solutions/local_search_solutions/test_1500_LS_PE.sol
+python3 checker.py Heuristics/data/test_1500.dat Heuristics/solutions/local_search_solutions/test_1500_LS_S.sol
+python3 checker.py Heuristics/data/test_2000.dat Heuristics/solutions/local_search_solutions/test_2000_LS_F.sol
+python3 checker.py Heuristics/data/test_2000.dat Heuristics/solutions/local_search_solutions/test_2000_LS_FS.sol
+python3 checker.py Heuristics/data/test_2000.dat Heuristics/solutions/local_search_solutions/test_2000_LS_PE.sol
+python3 checker.py Heuristics/data/test_2000.dat Heuristics/solutions/local_search_solutions/test_2000_LS_S.sol
 ```
