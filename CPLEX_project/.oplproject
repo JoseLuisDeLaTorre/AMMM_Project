@@ -6,39 +6,39 @@
         		
         <config default="false" name="small" category="opl">
             			
-            <ref name="sol_alt.mod" type="model">
-			</ref>
-            			
             <ref name="config.ops" type="setting">
 			</ref>
             			
             <ref name="data/test_500__0.dat" type="data">
+			</ref>
+            			
+            <ref name="model.mod" type="model">
 			</ref>
             		
         </config>
         		
         <config default="true" name="mid" category="opl">
             			
-            <ref name="sol_alt.mod" type="model">
-			</ref>
-            			
             <ref name="config.ops" type="setting">
 			</ref>
             			
             <ref name="data/test_1500__0.dat" type="data">
+			</ref>
+            			
+            <ref name="model.mod" type="model">
 			</ref>
             		
         </config>
         		
         <config default="false" name="big" category="opl">
             			
-            <ref name="sol_alt.mod" type="model">
-			</ref>
-            			
             <ref name="config.ops" type="setting">
 			</ref>
             			
             <ref name="data/test_2000__0.dat" type="data">
+			</ref>
+            			
+            <ref name="model.mod" type="model">
 			</ref>
             		
         </config>
@@ -48,10 +48,10 @@
             <ref name="config.ops" type="setting">
 			</ref>
             			
-            <ref name="sol_alt.mod" type="model">
+            <ref name="data/test_1000__0.dat" type="data">
 			</ref>
             			
-            <ref name="data/test_1000__0.dat" type="data">
+            <ref name="model.mod" type="model">
 			</ref>
             		
         </config>
