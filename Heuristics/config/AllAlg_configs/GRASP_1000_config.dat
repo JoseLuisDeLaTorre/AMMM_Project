@@ -1,6 +1,6 @@
 # --- Common specific parameters ------------------------------------------------------------------------------
 inputDataFile        = Heuristics/data/test_1000.dat;        # Input DAT file
-solutionFile         = Heuristics/solutions/test_Greedy_1000.sol;   # Output DAT file (solution)
+solutionFile         = Heuristics/solutions/test_GRASP_1000.sol;   # Output DAT file (solution)
 solver               = GRASP;                  # Supported solvers: Greedy / Random / GRASP / BRKGA
 maxExecTime          = 600;                      # Maximum execution time in seconds
 verbose              = True;                    # Verbose mode?

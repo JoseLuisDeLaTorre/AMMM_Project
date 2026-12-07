@@ -1,6 +1,6 @@
 # --- Common specific parameters ------------------------------------------------------------------------------
 inputDataFile        = Heuristics/data/test_2000.dat;        # Input DAT file
-solutionFile         = Heuristics/solutions/test_Greedy_2000.sol;   # Output DAT file (solution)
+solutionFile         = Heuristics/solutions/test_Greedy_LS_FI_2000.sol;   # Output DAT file (solution)
 solver               = Greedy;                  # Supported solvers: Greedy / Random / GRASP / BRKGA
 maxExecTime          = 600;                      # Maximum execution time in seconds
 verbose              = True;                    # Verbose mode?
