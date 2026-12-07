@@ -17,21 +17,13 @@ python3 Main.py
 
 ## CPLEX project
 
-`CPLEX_project` is a ready-to-import project for IBM ILOG CPLEX Optimization Studio. The model and sample data files are already in the folder.
-
-To run the model in CPLEX Studio, use `model.mod` and select a data file, for example `data/test_500__0.dat`. Set the working directory to `CPLEX_project`, because the model writes its solution to the `solutions`.
-
-If `oplrun` is installed and available in your terminal, you can run the model from the `CPLEX_project` folder:
-
-```bash
-cd CPLEX_project
-oplrun model.mod data/test_500__0.dat
-```
-
-This creates `solutions/solution500.sol`. To check the solution, run this command from the project root:
+`CPLEX_project` is a ready-to-import project for IBM ILOG CPLEX Optimization Studio. The model and sample data files are already in the folder. To check the solution, run this command from the project root:
 
 ```bash
 python3 checker.py CPLEX_project/data/test_500__0.dat CPLEX_project/solutions/solution500.sol
+python3 checker.py CPLEX_project/data/test_1000__0.dat CPLEX_project/solutions/solution1000.sol
+python3 checker.py CPLEX_project/data/test_1500__0.dat CPLEX_project/solutions/solution1500.sol
+python3 checker.py CPLEX_project/data/test_2000__0.dat CPLEX_project/solutions/solution2000.sol
 ```
 
 
@@ -49,6 +41,7 @@ To check the generated solution, run:
 
 ```bash
 python3 checker.py Heuristics/data/test_500.dat Heuristics/solutions/test_500.sol
+
 ```
 
 ### Test Algorithm comparison
