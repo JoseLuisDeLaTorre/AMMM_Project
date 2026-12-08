@@ -1,4 +1,4 @@
-instancesDirectory = ../project/CPLEX_project/data;
+instancesDirectory = ../CPLEX_project/data;
 fileNamePrefix = test_1000;
 fileNameExtension = dat;
 numInstances = 1;

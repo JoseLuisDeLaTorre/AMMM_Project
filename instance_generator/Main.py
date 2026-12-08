@@ -1,4 +1,4 @@
-configPath = "./config.dat"
+configPath = "config/config_500.dat"
 
 import sys
 import datParser
