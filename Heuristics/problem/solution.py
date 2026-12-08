@@ -20,8 +20,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 from Heuristics.solution import _Solution
 
 
-# This class stores the load of the highest loaded CPU
-# when a task is assigned to a CPU.
 class Assignment(object):
     def __init__(self, initialTimeId, endTimeId, energy,profit,rate, status=0):
         self.startTime = initialTimeId

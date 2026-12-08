@@ -31,15 +31,15 @@ class Solver_GRASP(_Solver):
         # sort candidate assignments by rate in ascending order
         sortedCandidateList = sorted(candidateList, key=lambda candidate: candidate.rate)
         
-        # compute boundary highest load as a function of the minimum and maximum highest loads and the alpha parameter
-        minHLoad = sortedCandidateList[0].rate
-        maxHLoad = sortedCandidateList[-1].rate
-        boundaryHLoad = minHLoad + (maxHLoad - minHLoad) * alpha
+        # compute boundary highest rate as a function of the minimum and maximum highest rates and the alpha parameter
+        minHRate = sortedCandidateList[0].rate
+        maxHRate = sortedCandidateList[-1].rate
+        boundaryHRate = minHRate + (maxHRate - minHRate) * alpha
         
         # find elements that fall into the RCL
         maxIndex = 0
         for candidate in sortedCandidateList:
-            if candidate.rate <= boundaryHLoad:
+            if candidate.rate <= boundaryHRate:
                 maxIndex += 1
 
         # create RCL and pick an element randomly
@@ -102,8 +102,8 @@ class Solver_GRASP(_Solver):
         self.startTimeMeasure()
         incumbent = self.instance.createSolution()
         incumbent.makeInfeasible()
-        bestHighestLoad = incumbent.getFitness()
-        self.writeLogLine(bestHighestLoad, 0)
+        bestHighestRate = incumbent.getFitness()
+        self.writeLogLine(bestHighestRate, 0)
 
         iteration = 0
         while not self.stopCriteria():
@@ -119,13 +119,13 @@ class Solver_GRASP(_Solver):
                 solution = localSearch.solve(solution=solution, startTime=self.startTime, endTime=endTime)
 
             if solution.isFeasible():
-                solutionHighestLoad = solution.getFitness()
-                if solutionHighestLoad < bestHighestLoad :
+                solutionHighestRate = solution.getFitness()
+                if solutionHighestRate < bestHighestRate :
                     incumbent = solution
-                    bestHighestLoad = solutionHighestLoad
-                    self.writeLogLine(bestHighestLoad, iteration)
+                    bestHighestRate = solutionHighestRate
+                    self.writeLogLine(bestHighestRate, iteration)
 
-        self.writeLogLine(bestHighestLoad, iteration)
+        self.writeLogLine(bestHighestRate, iteration)
         self.numSolutionsConstructed = iteration
         self.printPerformance()
         return incumbent
